@@ -1,0 +1,8 @@
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3
+xgboost>=2.0
+torch>=2.7  # сборка с CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu130
+openpyxl>=3.1
+python-docx>=1.1

@@ -1,0 +1,502 @@
+Python 3.13.5, PyTorch 2.14.1+cu130, устройство: cuda
+GPU: NVIDIA GeForce RTX 5060 Ti, 15.9 ГБ, CUDA 13.0, мультипроцессоров 36
+Бинарная классификация: train 50000 (fit 40000, val 10000), test 10000, counts [47500, 2500]
+Многоклассовая классификация (категориальные метки): train 1500 (fit 1200, val 300), test 300, counts [500, 500, 500]
+Многоклассовая классификация (унарное кодирование): train 1500 (fit 1200, val 300), test 300, counts [500, 500, 500]
+Многометочная классификация: train 7500 (fit 6000, val 1500), test 1500, counts [2500, 2500, 2500, 500, 500, 500]
+PCA (binary): 202 компонент, 4.7 с на cuda
+PCA (multi): 147 компонент, 0.8 с на cuda
+PCA (multilabel): 185 компонент, 1.3 с на cuda
+
+=== Бинарная классификация: классические методы ===
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 1}: 0.6042 (2.8 с)
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 2}: 0.6121 (0.1 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 1}: 0.6042 (2.7 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 2}: 0.6121 (0.1 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 1}: 0.6309 (2.8 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 2}: 0.6553 (0.1 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 1}: 0.6310 (2.7 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 2}: 0.6553 (0.1 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 1}: 0.6432 (2.7 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 2}: 0.6696 (0.1 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 1}: 0.6432 (2.8 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 2}: 0.6697 (0.1 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 1}: 0.6513 (2.8 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 2}: 0.6855 (0.1 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 1}: 0.6513 (2.8 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 2}: 0.6856 (0.1 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 1}: 0.6424 (2.8 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 2}: 0.6919 (0.1 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 1}: 0.6424 (2.8 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 2}: 0.6922 (0.1 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 1}: 0.6639 (2.8 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 2}: 0.7000 (0.1 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 1}: 0.6649 (2.8 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 2}: 0.6999 (0.1 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 1}: 0.6599 (2.8 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 2}: 0.6972 (0.1 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 1}: 0.6693 (2.8 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 2}: 0.7048 (0.1 с)
+  K ближайших соседей: лучшие {'n_neighbors': 41, 'weights': 'distance', 'p': 2}, val 0.7048, test accuracy 0.7845, обучение 0.0 с
+    svm {'C': 0.3, 'gamma_mult': 0.5}: 0.7359 (10.8 с)
+    svm {'C': 0.3, 'gamma_mult': 1.0}: 0.7282 (10.1 с)
+    svm {'C': 0.3, 'gamma_mult': 2.0}: 0.6858 (9.8 с)
+    svm {'C': 1, 'gamma_mult': 0.5}: 0.7241 (9.2 с)
+    svm {'C': 1, 'gamma_mult': 1.0}: 0.6911 (7.7 с)
+    svm {'C': 1, 'gamma_mult': 2.0}: 0.6104 (6.7 с)
+    svm {'C': 3, 'gamma_mult': 0.5}: 0.7031 (7.1 с)
+    svm {'C': 3, 'gamma_mult': 1.0}: 0.6445 (5.5 с)
+    svm {'C': 3, 'gamma_mult': 2.0}: 0.5752 (5.7 с)
+    svm {'C': 10, 'gamma_mult': 0.5}: 0.6512 (5.3 с)
+    svm {'C': 10, 'gamma_mult': 1.0}: 0.6065 (4.6 с)
+    svm {'C': 10, 'gamma_mult': 2.0}: 0.5646 (5.6 с)
+  Машина опорных векторов: лучшие {'C': 0.3, 'gamma_mult': 0.5}, val 0.7359, test accuracy 0.7875, обучение 200.5 с
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}: 0.6669 (3.0 с)
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 10}: 0.6669 (3.0 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 1}: 0.6677 (4.3 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}: 0.6679 (4.3 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 1}: 0.6403 (5.4 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}: 0.6399 (5.4 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 1}: 0.6292 (6.9 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 10}: 0.6279 (6.8 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 1}: 0.5586 (8.9 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 10}: 0.5869 (7.9 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 1}: 0.6685 (4.4 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 10}: 0.6685 (4.4 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 1}: 0.6786 (6.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 10}: 0.6782 (6.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 1}: 0.6687 (7.8 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 10}: 0.6680 (7.9 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 1}: 0.6265 (9.9 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 10}: 0.6311 (9.8 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1}: 0.5583 (11.5 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 10}: 0.5804 (11.2 с)
+  Дерево решений: лучшие {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 1}, val 0.6786, test accuracy 0.6116, обучение 7.9 с
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 10}: 0.6432 (3.7 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 20}: 0.5307 (5.2 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': None}: 0.5150 (5.3 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 10}: 0.6780 (9.8 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 20}: 0.5634 (12.7 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': None}: 0.5326 (13.5 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 10}: 0.6443 (9.1 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 20}: 0.5307 (12.3 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': None}: 0.5160 (12.8 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 10}: 0.6796 (23.9 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 20}: 0.5612 (31.6 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': None}: 0.5296 (33.6 с)
+  Случайный лес: лучшие {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 10}, val 0.6796, test accuracy 0.8664, обучение 31.5 с
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': 10}: 0.5705 (16.9 с)
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': None}: 0.5040 (8.3 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': 10}: 0.6307 (12.0 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': None}: 0.5138 (17.2 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': 10}: 0.5755 (16.6 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': None}: 0.5040 (21.8 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': 10}: 0.6348 (31.6 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': None}: 0.5139 (42.7 с)
+  Бэггинг: лучшие {'n_estimators': 150, 'max_features': 1.0, 'max_depth': 10}, val 0.6348, test accuracy 0.8890, обучение 41.6 с
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}: 0.7590 (0.6 с)
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.2}: 0.7346 (0.5 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}: 0.6951 (1.3 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.2}: 0.5909 (1.1 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}: 0.7549 (1.0 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.2}: 0.6875 (1.0 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}: 0.6098 (2.6 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.2}: 0.5679 (2.4 с)
+  Градиентный бустинг: лучшие {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}, val 0.7590, test accuracy 0.7597, обучение 0.6 с
+
+=== Многоклассовая классификация (категориальные метки): классические методы ===
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 1}: 0.5333 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 2}: 0.5933 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 1}: 0.5333 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 2}: 0.5933 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 1}: 0.5533 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 2}: 0.5900 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 1}: 0.5633 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 2}: 0.6000 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 1}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 2}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 1}: 0.5600 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 2}: 0.6100 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 1}: 0.5700 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 1}: 0.5767 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 2}: 0.6367 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 1}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 2}: 0.6067 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 1}: 0.5767 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 1}: 0.5633 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 2}: 0.6100 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 1}: 0.5700 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 2}: 0.6133 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 1}: 0.4967 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 1}: 0.5100 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 2}: 0.6567 (0.0 с)
+  K ближайших соседей: лучшие {'n_neighbors': 41, 'weights': 'distance', 'p': 2}, val 0.6567, test accuracy 0.6267, обучение 0.0 с
+    svm {'C': 0.3, 'gamma_mult': 0.5}: 0.6700 (0.1 с)
+    svm {'C': 0.3, 'gamma_mult': 1.0}: 0.6700 (0.1 с)
+    svm {'C': 0.3, 'gamma_mult': 2.0}: 0.6667 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 0.5}: 0.6733 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 1.0}: 0.6967 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 2.0}: 0.7233 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 0.5}: 0.7100 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 1.0}: 0.7067 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 2.0}: 0.7267 (0.1 с)
+    svm {'C': 10, 'gamma_mult': 0.5}: 0.6700 (0.1 с)
+    svm {'C': 10, 'gamma_mult': 1.0}: 0.7100 (0.1 с)
+    svm {'C': 10, 'gamma_mult': 2.0}: 0.7200 (0.1 с)
+  Машина опорных векторов: лучшие {'C': 3, 'gamma_mult': 2.0}, val 0.7267, test accuracy 0.6700, обучение 0.1 с
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}: 0.5000 (0.0 с)
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 10}: 0.4967 (0.0 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 1}: 0.4533 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}: 0.4533 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 1}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 1}: 0.4733 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 10}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 1}: 0.4467 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 10}: 0.4733 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 1}: 0.5100 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 10}: 0.5100 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 1}: 0.4733 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 10}: 0.4700 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 1}: 0.5067 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 10}: 0.4800 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 1}: 0.4667 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 10}: 0.4600 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1}: 0.4667 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 10}: 0.4633 (0.1 с)
+  Дерево решений: лучшие {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 1}, val 0.5100, test accuracy 0.5133, обучение 0.1 с
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 10}: 0.7133 (0.3 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 20}: 0.7067 (0.3 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': None}: 0.7133 (0.3 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 10}: 0.6633 (0.4 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 20}: 0.6833 (0.4 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': None}: 0.6833 (0.5 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 10}: 0.7167 (0.8 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 20}: 0.7167 (0.8 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': None}: 0.7133 (0.8 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 10}: 0.6833 (1.0 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 20}: 0.6467 (1.0 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': None}: 0.6567 (1.1 с)
+  Случайный лес: лучшие {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 10}, val 0.7167, test accuracy 0.6000, обучение 0.8 с
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': 10}: 0.6033 (0.1 с)
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': None}: 0.5667 (0.1 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': 10}: 0.6167 (0.2 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': None}: 0.6467 (0.2 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': 10}: 0.6667 (0.4 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': None}: 0.6900 (0.3 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': 10}: 0.6467 (0.5 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': None}: 0.6400 (0.5 с)
+  Бэггинг: лучшие {'n_estimators': 150, 'max_features': 0.5, 'max_depth': None}, val 0.6900, test accuracy 0.6133, обучение 0.4 с
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}: 0.6800 (0.8 с)
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.2}: 0.6933 (0.8 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}: 0.7100 (1.9 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.2}: 0.7233 (1.4 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}: 0.6900 (1.9 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.2}: 0.6700 (1.9 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}: 0.7133 (4.0 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.2}: 0.7067 (2.7 с)
+  Градиентный бустинг: лучшие {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.2}, val 0.7233, test accuracy 0.6200, обучение 1.5 с
+
+=== Многоклассовая классификация (унарное кодирование): классические методы ===
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 1}: 0.5333 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 2}: 0.5933 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 1}: 0.5333 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 2}: 0.5933 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 1}: 0.5533 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 2}: 0.5900 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 1}: 0.5633 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 2}: 0.6000 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 1}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 2}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 1}: 0.5600 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 2}: 0.6100 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 1}: 0.5700 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 1}: 0.5767 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 2}: 0.6367 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 1}: 0.5567 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 2}: 0.6067 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 1}: 0.5767 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 1}: 0.5633 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 2}: 0.6100 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 1}: 0.5700 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 2}: 0.6133 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 1}: 0.4967 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 2}: 0.6300 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 1}: 0.5100 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 2}: 0.6567 (0.0 с)
+  K ближайших соседей: лучшие {'n_neighbors': 41, 'weights': 'distance', 'p': 2}, val 0.6567, test accuracy 0.6267, обучение 0.0 с
+    svm {'C': 0.3, 'gamma_mult': 0.5}: 0.6633 (0.1 с)
+    svm {'C': 0.3, 'gamma_mult': 1.0}: 0.6800 (0.1 с)
+    svm {'C': 0.3, 'gamma_mult': 2.0}: 0.7000 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 0.5}: 0.6867 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 1.0}: 0.7133 (0.1 с)
+    svm {'C': 1, 'gamma_mult': 2.0}: 0.7300 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 0.5}: 0.7000 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 1.0}: 0.7067 (0.1 с)
+    svm {'C': 3, 'gamma_mult': 2.0}: 0.7300 (0.2 с)
+    svm {'C': 10, 'gamma_mult': 0.5}: 0.7033 (0.1 с)
+    svm {'C': 10, 'gamma_mult': 1.0}: 0.7233 (0.2 с)
+    svm {'C': 10, 'gamma_mult': 2.0}: 0.7200 (0.2 с)
+  Машина опорных векторов: лучшие {'C': 1, 'gamma_mult': 2.0}, val 0.7300, test accuracy 0.6600, обучение 0.2 с
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}: 0.5000 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 10}: 0.4967 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 1}: 0.4533 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}: 0.4533 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 1}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 1}: 0.4733 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 10}: 0.4767 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 1}: 0.4467 (0.1 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 10}: 0.4733 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 1}: 0.4533 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 10}: 0.4533 (0.1 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 1}: 0.4633 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 10}: 0.4633 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 1}: 0.4533 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 10}: 0.4467 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 1}: 0.4900 (0.3 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 10}: 0.4767 (0.2 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1}: 0.4933 (0.3 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 10}: 0.4767 (0.2 с)
+  Дерево решений: лучшие {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}, val 0.5000, test accuracy 0.4800, обучение 0.1 с
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 10}: 0.7133 (0.4 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 20}: 0.7067 (0.4 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': None}: 0.7100 (0.4 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 10}: 0.6600 (0.5 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 20}: 0.6767 (0.5 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': None}: 0.6833 (0.5 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 10}: 0.7200 (0.8 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 20}: 0.7133 (0.9 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': None}: 0.7233 (0.9 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 10}: 0.6833 (1.2 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 20}: 0.6467 (1.2 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': None}: 0.6600 (1.3 с)
+  Случайный лес: лучшие {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': None}, val 0.7233, test accuracy 0.6333, обучение 0.9 с
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': 10}: 0.6433 (0.4 с)
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': None}: 0.6400 (0.4 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': 10}: 0.6633 (0.6 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': None}: 0.6767 (0.7 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': 10}: 0.7167 (0.9 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': None}: 0.7033 (1.0 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': 10}: 0.6700 (1.5 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': None}: 0.6767 (1.8 с)
+  Бэггинг: лучшие {'n_estimators': 150, 'max_features': 0.5, 'max_depth': 10}, val 0.7167, test accuracy 0.6367, обучение 0.9 с
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}: 0.6933 (0.8 с)
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.2}: 0.6833 (0.8 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}: 0.7267 (1.8 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.2}: 0.6900 (1.4 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}: 0.7033 (1.9 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.2}: 0.6800 (1.9 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}: 0.7167 (3.8 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.2}: 0.6833 (2.7 с)
+  Градиентный бустинг: лучшие {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}, val 0.7267, test accuracy 0.6367, обучение 1.8 с
+
+=== Многометочная классификация: классические методы ===
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 1}: 0.5047 (0.1 с)
+    knn {'n_neighbors': 1, 'weights': 'uniform', 'p': 2}: 0.5373 (0.0 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 1}: 0.5047 (0.1 с)
+    knn {'n_neighbors': 1, 'weights': 'distance', 'p': 2}: 0.5373 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 1}: 0.5060 (0.1 с)
+    knn {'n_neighbors': 3, 'weights': 'uniform', 'p': 2}: 0.5507 (0.0 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 1}: 0.5107 (0.1 с)
+    knn {'n_neighbors': 3, 'weights': 'distance', 'p': 2}: 0.5520 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 1}: 0.5040 (0.1 с)
+    knn {'n_neighbors': 5, 'weights': 'uniform', 'p': 2}: 0.5580 (0.0 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 1}: 0.5073 (0.1 с)
+    knn {'n_neighbors': 5, 'weights': 'distance', 'p': 2}: 0.5607 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 1}: 0.4967 (0.1 с)
+    knn {'n_neighbors': 9, 'weights': 'uniform', 'p': 2}: 0.5553 (0.0 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 1}: 0.4993 (0.1 с)
+    knn {'n_neighbors': 9, 'weights': 'distance', 'p': 2}: 0.5580 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 1}: 0.4853 (0.1 с)
+    knn {'n_neighbors': 15, 'weights': 'uniform', 'p': 2}: 0.5467 (0.0 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 1}: 0.4887 (0.1 с)
+    knn {'n_neighbors': 15, 'weights': 'distance', 'p': 2}: 0.5507 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 1}: 0.4620 (0.1 с)
+    knn {'n_neighbors': 25, 'weights': 'uniform', 'p': 2}: 0.5293 (0.0 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 1}: 0.4653 (0.1 с)
+    knn {'n_neighbors': 25, 'weights': 'distance', 'p': 2}: 0.5327 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 1}: 0.4400 (0.1 с)
+    knn {'n_neighbors': 41, 'weights': 'uniform', 'p': 2}: 0.5173 (0.0 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 1}: 0.4427 (0.1 с)
+    knn {'n_neighbors': 41, 'weights': 'distance', 'p': 2}: 0.5200 (0.0 с)
+  K ближайших соседей: лучшие {'n_neighbors': 5, 'weights': 'distance', 'p': 2}, val 0.5607, test accuracy 0.5627, обучение 0.0 с
+    svm {'C': 0.3, 'gamma_mult': 0.5}: 0.5327 (4.6 с)
+    svm {'C': 0.3, 'gamma_mult': 1.0}: 0.5420 (4.8 с)
+    svm {'C': 0.3, 'gamma_mult': 2.0}: 0.5200 (5.5 с)
+    svm {'C': 1, 'gamma_mult': 0.5}: 0.5560 (4.3 с)
+    svm {'C': 1, 'gamma_mult': 1.0}: 0.5813 (4.6 с)
+    svm {'C': 1, 'gamma_mult': 2.0}: 0.5820 (5.6 с)
+    svm {'C': 3, 'gamma_mult': 0.5}: 0.5840 (4.4 с)
+    svm {'C': 3, 'gamma_mult': 1.0}: 0.6047 (4.8 с)
+    svm {'C': 3, 'gamma_mult': 2.0}: 0.6127 (6.2 с)
+    svm {'C': 10, 'gamma_mult': 0.5}: 0.6007 (4.6 с)
+    svm {'C': 10, 'gamma_mult': 1.0}: 0.6020 (5.1 с)
+    svm {'C': 10, 'gamma_mult': 2.0}: 0.6087 (6.4 с)
+  Машина опорных векторов: лучшие {'C': 3, 'gamma_mult': 2.0}, val 0.6127, test accuracy 0.6193, обучение 6.5 с
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 1}: 0.4227 (0.5 с)
+    tree {'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 10}: 0.4220 (0.5 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 1}: 0.4953 (0.7 с)
+    tree {'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 10}: 0.4927 (0.7 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 1}: 0.5373 (0.9 с)
+    tree {'criterion': 'gini', 'max_depth': 8, 'min_samples_leaf': 10}: 0.5273 (0.9 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 1}: 0.5453 (1.2 с)
+    tree {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 10}: 0.5353 (1.1 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 1}: 0.4833 (1.9 с)
+    tree {'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 10}: 0.5267 (1.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 1}: 0.4687 (1.6 с)
+    tree {'criterion': 'entropy', 'max_depth': 4, 'min_samples_leaf': 10}: 0.4687 (1.6 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 1}: 0.5407 (2.3 с)
+    tree {'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 10}: 0.5367 (2.2 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 1}: 0.4940 (2.9 с)
+    tree {'criterion': 'entropy', 'max_depth': 8, 'min_samples_leaf': 10}: 0.4853 (2.7 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 1}: 0.4940 (3.6 с)
+    tree {'criterion': 'entropy', 'max_depth': 12, 'min_samples_leaf': 10}: 0.4973 (3.1 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1}: 0.4933 (3.8 с)
+    tree {'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 10}: 0.4887 (3.2 с)
+  Дерево решений: лучшие {'criterion': 'gini', 'max_depth': 12, 'min_samples_leaf': 1}, val 0.5453, test accuracy 0.5167, обучение 1.6 с
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 10}: 0.3260 (1.3 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': 20}: 0.3847 (1.7 с)
+    rf {'n_estimators': 200, 'max_features': 'sqrt', 'max_depth': None}: 0.3933 (1.8 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 10}: 0.4813 (3.0 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': 20}: 0.4873 (4.0 с)
+    rf {'n_estimators': 200, 'max_features': 0.2, 'max_depth': None}: 0.4873 (4.2 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 10}: 0.3347 (3.1 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': 20}: 0.3787 (4.1 с)
+    rf {'n_estimators': 500, 'max_features': 'sqrt', 'max_depth': None}: 0.3847 (4.3 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 10}: 0.4867 (7.0 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 20}: 0.4927 (9.9 с)
+    rf {'n_estimators': 500, 'max_features': 0.2, 'max_depth': None}: 0.4853 (10.5 с)
+  Случайный лес: лучшие {'n_estimators': 500, 'max_features': 0.2, 'max_depth': 20}, val 0.4927, test accuracy 0.4753, обучение 12.9 с
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': 10}: 0.4120 (5.6 с)
+    bag {'n_estimators': 50, 'max_features': 0.5, 'max_depth': None}: 0.4440 (8.2 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': 10}: 0.5140 (9.8 с)
+    bag {'n_estimators': 50, 'max_features': 1.0, 'max_depth': None}: 0.5147 (14.1 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': 10}: 0.4027 (13.0 с)
+    bag {'n_estimators': 150, 'max_features': 0.5, 'max_depth': None}: 0.4320 (19.3 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': 10}: 0.5180 (23.3 с)
+    bag {'n_estimators': 150, 'max_features': 1.0, 'max_depth': None}: 0.5207 (34.8 с)
+  Бэггинг: лучшие {'n_estimators': 150, 'max_features': 1.0, 'max_depth': None}, val 0.5207, test accuracy 0.5027, обучение 44.5 с
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.05}: 0.5520 (1.7 с)
+    gb {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.2}: 0.5533 (1.7 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.05}: 0.5680 (4.4 с)
+    gb {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.2}: 0.5607 (3.8 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.05}: 0.5727 (4.1 с)
+    gb {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.2}: 0.5667 (4.0 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}: 0.5813 (10.2 с)
+    gb {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.2}: 0.5700 (7.6 с)
+  Градиентный бустинг: лучшие {'n_estimators': 500, 'max_depth': 6, 'learning_rate': 0.05}, val 0.5813, test accuracy 0.5633, обучение 10.5 с
+
+=== Бинарная классификация: свёрточные сети ===
+    cnn1 эпоха 1/30: loss 1.1705 / 1.0336, acc 0.6613 / 0.7560
+    cnn1 эпоха 10/30: loss 0.9606 / 0.8184, acc 0.8066 / 0.8533
+    cnn1 эпоха 20/30: loss 0.8053 / 0.7091, acc 0.8493 / 0.8710
+    cnn1 эпоха 30/30: loss 0.7283 / 0.6515, acc 0.8629 / 0.8896
+  СНС-1: одиночный свёрточный слой: параметров 4195457, эпоха 27, test accuracy 0.8772, обучение 35.0 с
+    cnn2 эпоха 1/30: loss 1.1788 / 1.0662, acc 0.6307 / 0.7333
+    cnn2 эпоха 10/30: loss 0.8153 / 0.7249, acc 0.8233 / 0.8981
+    cnn2 эпоха 20/30: loss 0.6460 / 0.5746, acc 0.8635 / 0.8562
+    cnn2 эпоха 30/30: loss 0.4953 / 0.5288, acc 0.8888 / 0.9061
+  СНС-2: несколько свёрточных слоёв: параметров 1188257, эпоха 27, test accuracy 0.8964, обучение 80.4 с
+    cnn3 эпоха 1/30: loss 1.1226 / 0.9841, acc 0.5889 / 0.7675
+    cnn3 эпоха 10/30: loss 0.6241 / 0.5585, acc 0.8540 / 0.8875
+    cnn3 эпоха 20/30: loss 0.4497 / 0.4228, acc 0.8965 / 0.9301
+    cnn3 эпоха 30/30: loss 0.3336 / 0.3719, acc 0.9243 / 0.9473
+  СНС-3: свёртка, подвыборка, нормализация: параметров 812513, эпоха 28, test accuracy 0.9413, обучение 96.3 с
+
+=== Многоклассовая классификация (категориальные метки): свёрточные сети ===
+    cnn1 эпоха 1/80: loss 1.0412 / 0.9121, acc 0.4783 / 0.5833
+    cnn1 эпоха 10/80: loss 0.8001 / 0.7363, acc 0.6458 / 0.6833
+    cnn1 эпоха 20/80: loss 0.6925 / 0.6436, acc 0.6975 / 0.7267
+    cnn1 эпоха 30/80: loss 0.6648 / 0.5973, acc 0.6892 / 0.7533
+    cnn1 эпоха 40/80: loss 0.6175 / 0.5499, acc 0.7250 / 0.7900
+    cnn1 эпоха 50/80: loss 0.5648 / 0.5370, acc 0.7425 / 0.8233
+    cnn1 эпоха 60/80: loss 0.5236 / 0.5329, acc 0.7842 / 0.8000
+    cnn1 эпоха 70/80: loss 0.4569 / 0.5357, acc 0.7892 / 0.8033
+    cnn1 эпоха 80/80: loss 0.4909 / 0.5378, acc 0.7708 / 0.8100
+  СНС-1: одиночный свёрточный слой: параметров 4195715, эпоха 65, test accuracy 0.7667, обучение 2.9 с
+    cnn2 эпоха 1/80: loss 1.0990 / 1.0964, acc 0.3333 / 0.3333
+    cnn2 эпоха 10/80: loss 0.7429 / 0.7006, acc 0.6558 / 0.6900
+    cnn2 эпоха 20/80: loss 0.6041 / 0.5702, acc 0.7158 / 0.7600
+    cnn2 эпоха 30/80: loss 0.5547 / 0.4988, acc 0.7408 / 0.8100
+    cnn2 эпоха 40/80: loss 0.5131 / 0.5299, acc 0.7725 / 0.7933
+    cnn2 эпоха 50/80: loss 0.4133 / 0.3919, acc 0.8158 / 0.8567
+    cnn2 эпоха 60/80: loss 0.3297 / 0.4124, acc 0.8608 / 0.8567
+    cnn2 эпоха 70/80: loss 0.2616 / 0.3802, acc 0.8925 / 0.8467
+    cnn2 эпоха 80/80: loss 0.2616 / 0.3480, acc 0.8958 / 0.8767
+  СНС-2: несколько свёрточных слоёв: параметров 1188515, эпоха 64, test accuracy 0.7933, обучение 5.9 с
+    cnn3 эпоха 1/80: loss 1.1622 / 1.1108, acc 0.3792 / 0.3333
+    cnn3 эпоха 10/80: loss 0.6391 / 0.5309, acc 0.7100 / 0.7900
+    cnn3 эпоха 20/80: loss 0.5269 / 0.4805, acc 0.7800 / 0.8400
+    cnn3 эпоха 30/80: loss 0.3514 / 0.3683, acc 0.8667 / 0.8433
+    cnn3 эпоха 40/80: loss 0.3058 / 0.3562, acc 0.8750 / 0.8800
+    cnn3 эпоха 50/80: loss 0.2382 / 0.3476, acc 0.9133 / 0.8567
+    cnn3 эпоха 60/80: loss 0.1413 / 0.4657, acc 0.9500 / 0.8700
+    cnn3 эпоха 70/80: loss 0.0995 / 0.3597, acc 0.9650 / 0.9100
+    cnn3 эпоха 80/80: loss 0.0879 / 0.3675, acc 0.9600 / 0.9033
+  СНС-3: свёртка, подвыборка, нормализация: параметров 813027, эпоха 70, test accuracy 0.8567, обучение 7.0 с
+
+=== Многоклассовая классификация (унарное кодирование): свёрточные сети ===
+    cnn1 эпоха 1/80: loss 1.0412 / 0.9121, acc 0.4783 / 0.5833
+    cnn1 эпоха 10/80: loss 0.8001 / 0.7363, acc 0.6458 / 0.6833
+    cnn1 эпоха 20/80: loss 0.6925 / 0.6436, acc 0.6975 / 0.7267
+    cnn1 эпоха 30/80: loss 0.6648 / 0.5973, acc 0.6892 / 0.7533
+    cnn1 эпоха 40/80: loss 0.6175 / 0.5499, acc 0.7250 / 0.7900
+    cnn1 эпоха 50/80: loss 0.5648 / 0.5370, acc 0.7425 / 0.8233
+    cnn1 эпоха 60/80: loss 0.5236 / 0.5329, acc 0.7842 / 0.8000
+    cnn1 эпоха 70/80: loss 0.4569 / 0.5357, acc 0.7892 / 0.8033
+    cnn1 эпоха 80/80: loss 0.4909 / 0.5378, acc 0.7708 / 0.8100
+  СНС-1: одиночный свёрточный слой: параметров 4195715, эпоха 65, test accuracy 0.7667, обучение 2.8 с
+    cnn2 эпоха 1/80: loss 1.0990 / 1.0964, acc 0.3333 / 0.3333
+    cnn2 эпоха 10/80: loss 0.7429 / 0.7006, acc 0.6558 / 0.6900
+    cnn2 эпоха 20/80: loss 0.6041 / 0.5702, acc 0.7158 / 0.7600
+    cnn2 эпоха 30/80: loss 0.5547 / 0.4988, acc 0.7408 / 0.8100
+    cnn2 эпоха 40/80: loss 0.5131 / 0.5299, acc 0.7725 / 0.7933
+    cnn2 эпоха 50/80: loss 0.4133 / 0.3919, acc 0.8158 / 0.8567
+    cnn2 эпоха 60/80: loss 0.3297 / 0.4124, acc 0.8608 / 0.8567
+    cnn2 эпоха 70/80: loss 0.2616 / 0.3802, acc 0.8925 / 0.8467
+    cnn2 эпоха 80/80: loss 0.2616 / 0.3480, acc 0.8958 / 0.8767
+  СНС-2: несколько свёрточных слоёв: параметров 1188515, эпоха 64, test accuracy 0.7933, обучение 5.9 с
+    cnn3 эпоха 1/80: loss 1.1622 / 1.1108, acc 0.3792 / 0.3333
+    cnn3 эпоха 10/80: loss 0.6391 / 0.5309, acc 0.7100 / 0.7900
+    cnn3 эпоха 20/80: loss 0.5269 / 0.4805, acc 0.7800 / 0.8400
+    cnn3 эпоха 30/80: loss 0.3514 / 0.3683, acc 0.8667 / 0.8433
+    cnn3 эпоха 40/80: loss 0.3058 / 0.3562, acc 0.8750 / 0.8800
+    cnn3 эпоха 50/80: loss 0.2382 / 0.3476, acc 0.9133 / 0.8567
+    cnn3 эпоха 60/80: loss 0.1413 / 0.4657, acc 0.9500 / 0.8700
+    cnn3 эпоха 70/80: loss 0.0995 / 0.3597, acc 0.9650 / 0.9100
+    cnn3 эпоха 80/80: loss 0.0879 / 0.3675, acc 0.9600 / 0.9033
+  СНС-3: свёртка, подвыборка, нормализация: параметров 813027, эпоха 70, test accuracy 0.8567, обучение 7.1 с
+
+=== Многометочная классификация: свёрточные сети ===
+    cnn1 эпоха 1/60: loss 0.3799 / 0.2965, acc 0.3727 / 0.5360
+    cnn1 эпоха 10/60: loss 0.2800 / 0.2455, acc 0.5848 / 0.6287
+    cnn1 эпоха 20/60: loss 0.2524 / 0.2309, acc 0.6158 / 0.6440
+    cnn1 эпоха 30/60: loss 0.2362 / 0.2066, acc 0.6403 / 0.6893
+    cnn1 эпоха 40/60: loss 0.2127 / 0.1943, acc 0.6717 / 0.7100
+    cnn1 эпоха 50/60: loss 0.1998 / 0.1860, acc 0.6937 / 0.7313
+    cnn1 эпоха 60/60: loss 0.1935 / 0.1838, acc 0.6972 / 0.7353
+  СНС-1: одиночный свёрточный слой: параметров 4196102, эпоха 57, test accuracy 0.7387, обучение 9.5 с
+    cnn2 эпоха 1/60: loss 0.5301 / 0.4482, acc 0.1015 / 0.0000
+    cnn2 эпоха 10/60: loss 0.2750 / 0.2567, acc 0.5840 / 0.5993
+    cnn2 эпоха 20/60: loss 0.2298 / 0.2351, acc 0.6727 / 0.6760
+    cnn2 эпоха 30/60: loss 0.1898 / 0.1847, acc 0.7252 / 0.7413
+    cnn2 эпоха 40/60: loss 0.1502 / 0.1636, acc 0.7688 / 0.7733
+    cnn2 эпоха 50/60: loss 0.1209 / 0.1558, acc 0.8063 / 0.7893
+    cnn2 эпоха 60/60: loss 0.1053 / 0.1509, acc 0.8237 / 0.7960
+  СНС-2: несколько свёрточных слоёв: параметров 1188902, эпоха 53, test accuracy 0.7940, обучение 21.4 с
+    cnn3 эпоха 1/60: loss 0.6063 / 0.5798, acc 0.1167 / 0.3160
+    cnn3 эпоха 10/60: loss 0.2126 / 0.2133, acc 0.6932 / 0.7007
+    cnn3 эпоха 20/60: loss 0.1670 / 0.1653, acc 0.7542 / 0.7720
+    cnn3 эпоха 30/60: loss 0.1341 / 0.1495, acc 0.7975 / 0.7920
+    cnn3 эпоха 40/60: loss 0.1036 / 0.1321, acc 0.8313 / 0.8173
+    cnn3 эпоха 50/60: loss 0.0796 / 0.1272, acc 0.8603 / 0.8233
+    cnn3 эпоха 60/60: loss 0.0696 / 0.1279, acc 0.8782 / 0.8260
+  СНС-3: свёртка, подвыборка, нормализация: параметров 813798, эпоха 56, test accuracy 0.8333, обучение 25.7 с
+
+Готово за 28.7 мин
